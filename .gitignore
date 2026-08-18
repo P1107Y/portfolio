@@ -23,3 +23,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Source resume kept locally for reference; not published (contains phone number)
+src/assets/*.pdf

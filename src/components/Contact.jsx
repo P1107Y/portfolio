@@ -1,41 +1,40 @@
-import { HiOutlineMail, HiOutlineLocationMarker } from 'react-icons/hi'
+import { HiOutlineMail, HiOutlineLocationMarker, HiOutlineArrowRight } from 'react-icons/hi'
 import Reveal from './Reveal'
+import SectionHeading from './SectionHeading'
 import { profile } from '../data/content'
 
 export default function Contact() {
   return (
-    <section id="contact" className="mx-auto max-w-5xl px-6 py-28">
-      <Reveal className="relative overflow-hidden rounded-3xl border border-line bg-card px-8 py-16 text-center sm:px-16">
-        <div className="pointer-events-none absolute inset-0 -z-10">
-          <div className="animate-float absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-3xl" />
-        </div>
+    <section id="connect" className="border-t border-line bg-base-soft py-24">
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionHeading index="07" label="CONNECT" title="Open a channel" />
 
-        <span className="text-sm font-semibold uppercase tracking-wide text-accent">
-          Contact
-        </span>
-        <h2 className="mx-auto mt-3 max-w-xl font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-          Let&apos;s build something with data.
-        </h2>
-        <p className="mx-auto mt-4 max-w-md text-ink-soft">
-          I&apos;m always open to discussing new roles, collaborations, or interesting
-          problems in ML and Generative AI.
-        </p>
-
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-          <a
-            href={`mailto:${profile.email}`}
-            className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-ink shadow-lg shadow-accent/20 transition-transform hover:-translate-y-0.5 hover:shadow-xl hover:shadow-accent/30"
-          >
-            <HiOutlineMail size={16} />
-            {profile.email}
-          </a>
-        </div>
-
-        <div className="mt-6 flex items-center justify-center gap-2 text-sm text-ink-soft">
-          <HiOutlineLocationMarker size={16} />
-          {profile.location}
-        </div>
-      </Reveal>
+        <Reveal className="border border-line bg-panel">
+          <div className="border-b border-line px-6 py-3 font-mono text-[11px] text-ink-faint">
+            $ contact --scientist "{profile.name}"
+          </div>
+          <div className="grid gap-8 px-6 py-8 sm:grid-cols-[1fr_auto] sm:items-center">
+            <div>
+              <p className="max-w-lg text-[15px] leading-relaxed text-ink-soft">
+                Open to Data Scientist and AI/ML Engineer roles, and to conversations about
+                applied ML, Generative AI, and analytics work.
+              </p>
+              <div className="mt-4 flex items-center gap-1.5 font-mono text-xs text-ink-faint">
+                <HiOutlineLocationMarker size={14} />
+                {profile.location}
+              </div>
+            </div>
+            <a
+              href={`mailto:${profile.email}`}
+              className="inline-flex items-center gap-2 border border-ink bg-ink px-5 py-3 font-mono text-xs text-[var(--color-base)] transition-colors hover:bg-accent hover:border-accent"
+            >
+              <HiOutlineMail size={15} />
+              {profile.email}
+              <HiOutlineArrowRight size={13} />
+            </a>
+          </div>
+        </Reveal>
+      </div>
     </section>
   )
 }

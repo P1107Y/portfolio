@@ -4,33 +4,41 @@ import { projects } from '../data/content'
 
 export default function Projects() {
   return (
-    <section id="projects" className="bg-base-soft py-28">
-      <div className="mx-auto max-w-5xl px-6">
+    <section id="cases" className="py-24">
+      <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
-          kicker="Projects"
-          title="Selected work"
-          subtitle="A mix of Generative AI applications, deep learning research, and applied data engineering."
+          index="04"
+          label="CASE STUDIES"
+          title="Applied work"
+          subtitle="Five projects. Metrics shown are only the ones stated for that project."
         />
 
-        <div className="grid gap-6 sm:grid-cols-2">
-          {projects.map((project, i) => (
-            <Reveal key={project.title} delay={(i % 2) * 0.08} className="h-full">
-              <article className="group h-full rounded-2xl border border-line bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl hover:shadow-accent/5">
-                <h3 className="font-display text-lg font-semibold text-ink transition-colors group-hover:text-accent">
-                  {project.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-soft">{project.description}</p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {project.tech.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-full border border-line px-2.5 py-1 text-xs text-ink-soft"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+        <div className="divide-y divide-line border border-line">
+          {projects.map((project) => (
+            <Reveal key={project.id}>
+              <div className="grid gap-4 bg-panel px-5 py-5 sm:grid-cols-[auto_1fr_auto] sm:items-start sm:gap-6">
+                <div className="flex items-baseline gap-3 sm:contents">
+                  <span className="font-mono text-sm text-accent">{project.index}</span>
+                  <span className="font-serif text-base font-semibold text-ink sm:text-lg">{project.title}</span>
                 </div>
-              </article>
+
+                <div className="sm:col-start-2">
+                  <p className="text-sm leading-relaxed text-ink-soft">{project.approach}</p>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {project.stack.map((tech) => (
+                      <span key={tech} className="border border-line px-2 py-1 font-mono text-[11px] text-ink-soft">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {project.metric && (
+                  <span className="h-fit whitespace-nowrap border border-accent/40 bg-accent-soft px-2 py-1 font-mono text-[11px] tabular text-accent sm:col-start-3">
+                    {project.metric.value} {project.metric.label}
+                  </span>
+                )}
+              </div>
             </Reveal>
           ))}
         </div>

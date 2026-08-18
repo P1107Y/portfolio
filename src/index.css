@@ -2,45 +2,37 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
 
-  --color-base: #ffffff;
-  --color-base-soft: #f7f6fd;
-  --color-ink: #14121f;
-  --color-ink-soft: #59546f;
-  --color-line: #e8e5f3;
-  --color-card: #ffffff;
-  --color-accent: #5b3fe0;
-  --color-accent-soft: #e6dbff;
-  --color-accent-strong: #4527b8;
-  --color-accent-ink: #ffffff;
-
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-fade-up: fade-up 0.6s ease both;
+  --color-base: #f2f5f5;
+  --color-base-soft: #e6ebea;
+  --color-panel: #ffffff;
+  --color-ink: #151b1a;
+  --color-ink-soft: #525f5d;
+  --color-ink-faint: #869492;
+  --color-line: #d2dbda;
+  --color-accent: #0e6f68;
+  --color-accent-soft: #dcefec;
+  --color-accent-ink: #f2f5f5;
+  --color-signal: #0e6f68;
+  --color-signal-soft: #dcefec;
 }
 
 .dark {
-  --color-base: #0a0912;
-  --color-base-soft: #100e1c;
-  --color-ink: #f3f1fb;
-  --color-ink-soft: #a29cc2;
-  --color-line: #211d33;
-  --color-card: #130f22;
-  --color-accent: #9482ff;
-  --color-accent-soft: #1c1830;
-  --color-accent-strong: #b0a4dc;
-  --color-accent-ink: #0a0912;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0) translateX(0); }
-  50% { transform: translateY(-18px) translateX(10px); }
-}
-
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
+  --color-base: #0b0f0e;
+  --color-base-soft: #121716;
+  --color-panel: #101514;
+  --color-ink: #e6ebe9;
+  --color-ink-soft: #97a3a1;
+  --color-ink-faint: #5c6968;
+  --color-line: #212a29;
+  --color-accent: #3fbdb0;
+  --color-accent-soft: #103331;
+  --color-accent-ink: #07100f;
+  --color-signal: #3fbdb0;
+  --color-signal-soft: #103331;
 }
 
 html {
@@ -52,6 +44,13 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   transition: background-color 0.3s ease, color 0.3s ease;
+  background-image:
+    linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-attachment: fixed;
+  background-position: -1px -1px;
+  opacity: 1;
 }
 
 ::selection {
@@ -59,6 +58,14 @@ body {
   color: var(--color-accent-ink);
 }
 
-.font-display {
-  font-family: var(--font-display);
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
