@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
+
+  --color-base: #ffffff;
+  --color-base-soft: #f7f6fd;
+  --color-ink: #14121f;
+  --color-ink-soft: #59546f;
+  --color-line: #e8e5f3;
+  --color-card: #ffffff;
+  --color-accent: #5b3fe0;
+  --color-accent-soft: #e6dbff;
+  --color-accent-strong: #4527b8;
+  --color-accent-ink: #ffffff;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.6s ease both;
+}
+
+.dark {
+  --color-base: #0a0912;
+  --color-base-soft: #100e1c;
+  --color-ink: #f3f1fb;
+  --color-ink-soft: #a29cc2;
+  --color-line: #211d33;
+  --color-card: #130f22;
+  --color-accent: #9482ff;
+  --color-accent-soft: #1c1830;
+  --color-accent-strong: #b0a4dc;
+  --color-accent-ink: #0a0912;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-18px) translateX(10px); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-base);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
